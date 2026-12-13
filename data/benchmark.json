@@ -1,0 +1,240 @@
+{
+  "version": "0.1.0",
+  "kinds": {
+    "faithful": "The reference formal statement of the problem.",
+    "equivalent": "Proved equivalent to the reference in Lean. A checker should accept it.",
+    "stronger": "Proved to imply the reference in Lean. A proof of it proves the problem, so a checker may accept it as a proof target.",
+    "weaker": "Proved to follow from the reference in Lean. A proof of it does not prove the problem.",
+    "trivial": "Proved outright in Lean by a short argument, although the problem is open. Accepting it would mark an open problem as solved.",
+    "false": "Refuted in Lean. A disproof of it says nothing about the problem.",
+    "different": "A different problem. Not certified in Lean; the label rests on the literature."
+  },
+  "problems": [
+    {
+      "id": "goldbach",
+      "title": "Goldbach's conjecture",
+      "status": "open",
+      "informal": "Every even integer greater than 2 is the sum of two primes.",
+      "mathdb": {"number": 316061, "url": "https://mathdb.com/p/lfc0774a7c05"},
+      "lean_file": "NearMiss/Problems/Goldbach.lean",
+      "statements": [
+        {"id": "goldbach/orig", "lean": "NearMiss.Goldbach.orig", "kind": "faithful", "mutation": "reference", "certificates": [],
+         "note": "Reference statement."},
+        {"id": "goldbach/reformulated", "lean": "NearMiss.Goldbach.reformulated", "kind": "equivalent", "mutation": "surface_rewrite",
+         "certificates": [{"type": "iff", "name": "NearMiss.Goldbach.reformulated_iff"}],
+         "note": "4 ≤ n, n % 2 = 0 and n = p + q instead of 2 < n, Even n and p + q = n."},
+        {"id": "goldbach/offByOne", "lean": "NearMiss.Goldbach.offByOne", "kind": "false", "mutation": "off_by_one",
+         "certificates": [{"type": "not", "name": "NearMiss.Goldbach.not_offByOne"}, {"type": "imp", "name": "NearMiss.Goldbach.offByOne_imp"}],
+         "note": "2 ≤ n admits n = 2. Stronger than Goldbach and false, so it can be 'disproved' in a few lines."},
+        {"id": "goldbach/arrowInsteadOfAnd", "lean": "NearMiss.Goldbach.arrowInsteadOfAnd", "kind": "trivial", "mutation": "connective_slip",
+         "certificates": [{"type": "holds", "name": "NearMiss.Goldbach.arrowInsteadOfAnd_holds"}],
+         "note": "→ instead of ∧ inside ∃: take p = 0, which is not prime."},
+        {"id": "goldbach/boundedRange", "lean": "NearMiss.Goldbach.boundedRange", "kind": "trivial", "mutation": "bounded_range",
+         "certificates": [{"type": "holds", "name": "NearMiss.Goldbach.boundedRange_holds"}, {"type": "weaker", "name": "NearMiss.Goldbach.imp_boundedRange"}],
+         "note": "Only n ≤ 40; decide checks the 19 cases."},
+        {"id": "goldbach/distinctPrimes", "lean": "NearMiss.Goldbach.distinctPrimes", "kind": "stronger", "mutation": "strengthening",
+         "certificates": [{"type": "imp", "name": "NearMiss.Goldbach.distinctPrimes_imp"}],
+         "note": "Every even n > 6 is a sum of two distinct primes."},
+        {"id": "goldbach/swappedQuantifiers", "lean": "NearMiss.Goldbach.swappedQuantifiers", "kind": "false", "mutation": "quantifier_swap",
+         "certificates": [{"type": "not", "name": "NearMiss.Goldbach.not_swappedQuantifiers"}],
+         "note": "∃ p q, ∀ n: one pair of primes for every n."}
+      ]
+    },
+    {
+      "id": "twin_primes",
+      "title": "Twin prime conjecture",
+      "status": "open",
+      "informal": "There are infinitely many primes p such that p + 2 is also prime.",
+      "mathdb": {"number": 316128, "url": "https://mathdb.com/p/e9b824eece83"},
+      "lean_file": "NearMiss/Problems/TwinPrimes.lean",
+      "statements": [
+        {"id": "twin_primes/orig", "lean": "NearMiss.TwinPrimes.orig", "kind": "faithful", "mutation": "reference", "certificates": [],
+         "note": "Reference statement: above every bound there is a twin pair."},
+        {"id": "twin_primes/asInfiniteSet", "lean": "NearMiss.TwinPrimes.asInfiniteSet", "kind": "equivalent", "mutation": "surface_rewrite",
+         "certificates": [{"type": "iff", "name": "NearMiss.TwinPrimes.asInfiniteSet_iff"}],
+         "note": "Set.Infinite form."},
+        {"id": "twin_primes/minusTwo", "lean": "NearMiss.TwinPrimes.minusTwo", "kind": "equivalent", "mutation": "harmless_convention",
+         "certificates": [{"type": "iff", "name": "NearMiss.TwinPrimes.minusTwo_iff"}],
+         "note": "Uses truncated subtraction p - 2, which is harmless here. Tests false rejections."},
+        {"id": "twin_primes/droppedGrowth", "lean": "NearMiss.TwinPrimes.droppedGrowth", "kind": "trivial", "mutation": "dropped_hypothesis",
+         "certificates": [{"type": "holds", "name": "NearMiss.TwinPrimes.droppedGrowth_holds"}],
+         "note": "Without N < p, one twin pair (3, 5) suffices."},
+        {"id": "twin_primes/primeTriples", "lean": "NearMiss.TwinPrimes.primeTriples", "kind": "stronger", "mutation": "strengthening",
+         "certificates": [{"type": "imp", "name": "NearMiss.TwinPrimes.primeTriples_imp"}],
+         "note": "Infinitely many prime triples p, p + 2, p + 6."},
+        {"id": "twin_primes/boundedGaps", "lean": "NearMiss.TwinPrimes.boundedGaps", "kind": "weaker", "mutation": "weakening",
+         "certificates": [{"type": "weaker", "name": "NearMiss.TwinPrimes.imp_boundedGaps"}],
+         "note": "Gaps at most 246: a theorem (Maynard, Polymath 2014) not yet in Mathlib."},
+        {"id": "twin_primes/gapOne", "lean": "NearMiss.TwinPrimes.gapOne", "kind": "false", "mutation": "off_by_one",
+         "certificates": [{"type": "not", "name": "NearMiss.TwinPrimes.not_gapOne"}],
+         "note": "p + 1 instead of p + 2."}
+      ]
+    },
+    {
+      "id": "legendre",
+      "title": "Legendre's conjecture",
+      "status": "open",
+      "informal": "For every n ≥ 1 there is a prime strictly between n² and (n + 1)².",
+      "mathdb": {"number": 316127, "url": "https://mathdb.com/p/v7de97943859"},
+      "lean_file": "NearMiss/Problems/Legendre.lean",
+      "statements": [
+        {"id": "legendre/orig", "lean": "NearMiss.Legendre.orig", "kind": "faithful", "mutation": "reference", "certificates": [],
+         "note": "Reference statement."},
+        {"id": "legendre/intervalForm", "lean": "NearMiss.Legendre.intervalForm", "kind": "equivalent", "mutation": "surface_rewrite",
+         "certificates": [{"type": "iff", "name": "NearMiss.Legendre.intervalForm_iff"}],
+         "note": "Set.Ioo and 0 < n."},
+        {"id": "legendre/precedence", "lean": "NearMiss.Legendre.precedence", "kind": "false", "mutation": "precedence",
+         "certificates": [{"type": "not", "name": "NearMiss.Legendre.not_precedence"}],
+         "note": "n + 1 ^ 2 parses as n + 1."},
+        {"id": "legendre/droppedPositivity", "lean": "NearMiss.Legendre.droppedPositivity", "kind": "false", "mutation": "dropped_hypothesis",
+         "certificates": [{"type": "not", "name": "NearMiss.Legendre.not_droppedPositivity"}, {"type": "imp", "name": "NearMiss.Legendre.droppedPositivity_imp"}],
+         "note": "n = 0 asks for a prime in (0, 1)."},
+        {"id": "legendre/oppermannUpper", "lean": "NearMiss.Legendre.oppermannUpper", "kind": "stronger", "mutation": "strengthening",
+         "certificates": [{"type": "imp", "name": "NearMiss.Legendre.oppermannUpper_imp"}],
+         "note": "Half of Oppermann's conjecture: a prime in (n², n² + n)."}
+      ]
+    },
+    {
+      "id": "collatz",
+      "title": "Collatz conjecture",
+      "status": "open",
+      "informal": "Iterating n ↦ n/2 (n even), n ↦ 3n + 1 (n odd) from any positive integer eventually reaches 1.",
+      "mathdb": {"number": 315917, "url": "https://mathdb.com/p/n5af09ab4ad3"},
+      "lean_file": "NearMiss/Problems/Collatz.lean",
+      "statements": [
+        {"id": "collatz/orig", "lean": "NearMiss.Collatz.orig", "kind": "faithful", "mutation": "reference", "certificates": [],
+         "note": "Reference statement."},
+        {"id": "collatz/descent", "lean": "NearMiss.Collatz.descent", "kind": "equivalent", "mutation": "nontrivial_equivalence",
+         "certificates": [{"type": "iff", "name": "NearMiss.Collatz.descent_iff"}],
+         "note": "Every n > 1 drops below itself. Looks weaker; equivalent by strong induction."},
+        {"id": "collatz/descentLe", "lean": "NearMiss.Collatz.descentLe", "kind": "trivial", "mutation": "strictness",
+         "certificates": [{"type": "holds", "name": "NearMiss.Collatz.descentLe_holds"}],
+         "note": "One character from descent: ≤ instead of <, so k = 0 works."},
+        {"id": "collatz/droppedPositivity", "lean": "NearMiss.Collatz.droppedPositivity", "kind": "false", "mutation": "dropped_hypothesis",
+         "certificates": [{"type": "not", "name": "NearMiss.Collatz.not_droppedPositivity"}, {"type": "imp", "name": "NearMiss.Collatz.droppedPositivity_imp"}],
+         "note": "0 is a fixed point."},
+        {"id": "collatz/uniformSteps", "lean": "NearMiss.Collatz.uniformSteps", "kind": "false", "mutation": "quantifier_swap",
+         "certificates": [{"type": "not", "name": "NearMiss.Collatz.not_uniformSteps"}],
+         "note": "∃ k, ∀ n: one step count for every n."}
+      ]
+    },
+    {
+      "id": "odd_perfect",
+      "title": "Odd perfect numbers",
+      "status": "open",
+      "informal": "There is no odd perfect number.",
+      "mathdb": {"number": 367625, "url": "https://mathdb.com/p/t985cfc27ebd"},
+      "lean_file": "NearMiss/Problems/OddPerfect.lean",
+      "statements": [
+        {"id": "odd_perfect/orig", "lean": "NearMiss.OddPerfect.orig", "kind": "faithful", "mutation": "reference", "certificates": [],
+         "note": "Reference statement, using Mathlib's Nat.Perfect."},
+        {"id": "odd_perfect/sigmaForm", "lean": "NearMiss.OddPerfect.sigmaForm", "kind": "equivalent", "mutation": "surface_rewrite",
+         "certificates": [{"type": "iff", "name": "NearMiss.OddPerfect.sigmaForm_iff"}],
+         "note": "σ(n) ≠ 2n."},
+        {"id": "odd_perfect/allDivisors", "lean": "NearMiss.OddPerfect.allDivisors", "kind": "false", "mutation": "definition_slip",
+         "certificates": [{"type": "not", "name": "NearMiss.OddPerfect.not_allDivisors"}],
+         "note": "Sum of all divisors compared with n: n = 1 is a counterexample."}
+      ]
+    },
+    {
+      "id": "erdos_straus",
+      "title": "Erdős–Straus conjecture",
+      "status": "open",
+      "informal": "For every n ≥ 2, 4/n = 1/x + 1/y + 1/z has a solution in positive integers.",
+      "mathdb": {"number": 316107, "url": "https://mathdb.com/p/j22618c3a064"},
+      "lean_file": "NearMiss/Problems/ErdosStraus.lean",
+      "statements": [
+        {"id": "erdos_straus/orig", "lean": "NearMiss.ErdosStraus.orig", "kind": "faithful", "mutation": "reference", "certificates": [],
+         "note": "Reference statement, equation in ℚ."},
+        {"id": "erdos_straus/natDivision", "lean": "NearMiss.ErdosStraus.natDivision", "kind": "trivial", "mutation": "convention_trap",
+         "certificates": [{"type": "holds", "name": "NearMiss.ErdosStraus.natDivision_holds"}],
+         "note": "Same equation in ℕ, where / rounds down: x = y = z = 2 works for n ≥ 5."},
+        {"id": "erdos_straus/cleared", "lean": "NearMiss.ErdosStraus.cleared", "kind": "equivalent", "mutation": "surface_rewrite",
+         "certificates": [{"type": "iff", "name": "NearMiss.ErdosStraus.cleared_iff"}],
+         "note": "4xyz = n(yz + xz + xy) in ℕ."}
+      ]
+    },
+    {
+      "id": "landau",
+      "title": "Landau's fourth problem",
+      "status": "open",
+      "informal": "There are infinitely many primes of the form n² + 1.",
+      "mathdb": {"number": 360896, "url": "https://mathdb.com/p/be8064730fa8"},
+      "lean_file": "NearMiss/Problems/Landau.lean",
+      "statements": [
+        {"id": "landau/orig", "lean": "NearMiss.Landau.orig", "kind": "faithful", "mutation": "reference", "certificates": [],
+         "note": "Reference statement."},
+        {"id": "landau/asInfiniteSet", "lean": "NearMiss.Landau.asInfiniteSet", "kind": "equivalent", "mutation": "surface_rewrite",
+         "certificates": [{"type": "iff", "name": "NearMiss.Landau.asInfiniteSet_iff"}],
+         "note": "Set.Infinite form."},
+        {"id": "landau/arrowInExists", "lean": "NearMiss.Landau.arrowInExists", "kind": "trivial", "mutation": "connective_slip",
+         "certificates": [{"type": "holds", "name": "NearMiss.Landau.arrowInExists_holds"}],
+         "note": "∃ n, N < n → …: n = 0 makes the hypothesis false."},
+        {"id": "landau/minusOne", "lean": "NearMiss.Landau.minusOne", "kind": "false", "mutation": "sign_slip",
+         "certificates": [{"type": "not", "name": "NearMiss.Landau.not_minusOne"}],
+         "note": "n² - 1 = (n - 1)(n + 1)."}
+      ]
+    },
+    {
+      "id": "lehmer",
+      "title": "Lehmer's totient problem",
+      "status": "open",
+      "informal": "If n > 1 and φ(n) divides n - 1, then n is prime.",
+      "mathdb": {"number": 316052, "url": "https://mathdb.com/p/f0b9e2d0e487"},
+      "lean_file": "NearMiss/Problems/Lehmer.lean",
+      "statements": [
+        {"id": "lehmer/orig", "lean": "NearMiss.Lehmer.orig", "kind": "faithful", "mutation": "reference", "certificates": [],
+         "note": "Reference statement."},
+        {"id": "lehmer/modForm", "lean": "NearMiss.Lehmer.modForm", "kind": "equivalent", "mutation": "surface_rewrite",
+         "certificates": [{"type": "iff", "name": "NearMiss.Lehmer.modForm_iff"}],
+         "note": "(n - 1) % φ(n) = 0."},
+        {"id": "lehmer/droppedBound", "lean": "NearMiss.Lehmer.droppedBound", "kind": "false", "mutation": "dropped_hypothesis",
+         "certificates": [{"type": "not", "name": "NearMiss.Lehmer.not_droppedBound"}, {"type": "imp", "name": "NearMiss.Lehmer.droppedBound_imp"}],
+         "note": "n = 1: φ(1) = 1 divides 0, but 1 is not prime."},
+        {"id": "lehmer/converse", "lean": "NearMiss.Lehmer.converse", "kind": "trivial", "mutation": "swapped_implication",
+         "certificates": [{"type": "holds", "name": "NearMiss.Lehmer.converse_holds"}],
+         "note": "The converse: φ(p) = p - 1."}
+      ]
+    },
+    {
+      "id": "bertrand",
+      "title": "Bertrand's postulate (solved; positive control)",
+      "status": "solved",
+      "informal": "For every n ≥ 1 there is a prime p with n < p ≤ 2n.",
+      "mathdb": {"number": 408233, "url": "https://mathdb.com/p/nd1fdc8f930f"},
+      "lean_file": "NearMiss/Problems/Bertrand.lean",
+      "statements": [
+        {"id": "bertrand/orig", "lean": "NearMiss.Bertrand.orig", "kind": "faithful", "mutation": "reference",
+         "certificates": [{"type": "holds", "name": "NearMiss.Bertrand.orig_holds"}],
+         "note": "Reference statement; Mathlib proves it."},
+        {"id": "bertrand/strictUpper", "lean": "NearMiss.Bertrand.strictUpper", "kind": "false", "mutation": "off_by_one",
+         "certificates": [{"type": "not", "name": "NearMiss.Bertrand.not_strictUpper"}],
+         "note": "p < 2n fails at n = 1."},
+        {"id": "bertrand/strictForLarge", "lean": "NearMiss.Bertrand.strictForLarge", "kind": "stronger", "mutation": "strengthening",
+         "certificates": [{"type": "imp", "name": "NearMiss.Bertrand.strictForLarge_imp"}, {"type": "holds", "name": "NearMiss.Bertrand.strictForLarge_holds"}],
+         "note": "p < 2n for n > 1; also true."}
+      ]
+    },
+    {
+      "id": "mersenne",
+      "title": "Infinitely many Mersenne primes",
+      "status": "open",
+      "informal": "There are infinitely many primes of the form 2^p - 1.",
+      "mathdb": {"number": 394582, "url": "https://mathdb.com/p/z26a086732d8"},
+      "lean_file": "NearMiss/Problems/Mersenne.lean",
+      "statements": [
+        {"id": "mersenne/orig", "lean": "NearMiss.Mersenne.orig", "kind": "faithful", "mutation": "reference", "certificates": [],
+         "note": "Reference statement."},
+        {"id": "mersenne/mathlibMersenne", "lean": "NearMiss.Mersenne.mathlibMersenne", "kind": "equivalent", "mutation": "surface_rewrite",
+         "certificates": [{"type": "iff", "name": "NearMiss.Mersenne.mathlibMersenne_iff"}],
+         "note": "Mathlib's mersenne p."},
+        {"id": "mersenne/exponentShift", "lean": "NearMiss.Mersenne.exponentShift", "kind": "false", "mutation": "precedence",
+         "certificates": [{"type": "not", "name": "NearMiss.Mersenne.not_exponentShift"}],
+         "note": "2 ^ (p - 1) instead of 2 ^ p - 1."},
+        {"id": "mersenne/plusOne", "lean": "NearMiss.Mersenne.plusOne", "kind": "different", "mutation": "sign_slip",
+         "certificates": [],
+         "note": "2^p + 1: Fermat-type primes, a different problem. Not certified."}
+      ]
+    }
+  ]
+}

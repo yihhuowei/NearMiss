@@ -18,7 +18,7 @@ One `→` where an `∧` belongs, and the existential is satisfied by `p = 0`, w
 
 NearMiss is a small benchmark of such near misses for ten problems from
 [MathDB](https://mathdb.com). Each problem has a faithful Lean 4 statement and several
-hand-written variants. Each variant is labelled **equivalent, stronger, weaker, trivial, false**
+deliberately altered variants. Each variant is labelled **equivalent, stronger, weaker, trivial, false**
 or **different**, and every label but one comes with a Lean proof of that label. The benchmark
 then measures how well automatic checks can tell the variants apart.
 
@@ -48,11 +48,11 @@ same shape, using filters on `ℝ`:
 
 ## The benchmark
 
-Ten problems: nine open, plus Bertrand's postulate as a solved control. 45 statements in all.
+Ten problems: nine open, plus Bertrand's postulate as a solved control. 46 statements in all.
 
 | Problem | MathDB | Status | Statements | Lean file |
 |---|---|---|---|---|
-| Goldbach's conjecture | [#316061](https://mathdb.com/p/lfc0774a7c05) | open | 7 | [Goldbach.lean](NearMiss/Problems/Goldbach.lean) |
+| Goldbach's conjecture | [#316061](https://mathdb.com/p/lfc0774a7c05) | open | 8 | [Goldbach.lean](NearMiss/Problems/Goldbach.lean) |
 | Twin prime conjecture | [#316128](https://mathdb.com/p/e9b824eece83) | open | 7 | [TwinPrimes.lean](NearMiss/Problems/TwinPrimes.lean) |
 | Legendre's conjecture | [#316127](https://mathdb.com/p/v7de97943859) | open | 5 | [Legendre.lean](NearMiss/Problems/Legendre.lean) |
 | Collatz conjecture | [#315917](https://mathdb.com/p/n5af09ab4ad3) | open | 5 | [Collatz.lean](NearMiss/Problems/Collatz.lean) |
@@ -72,7 +72,7 @@ Ten problems: nine open, plus Bertrand's postulate as a solved control. 45 state
 | stronger | 4 | `S → orig` | as a proof target only |
 | weaker | 1 | `orig → S` | no |
 | trivial | 7 | `S`, by a short argument, while the problem is open | no |
-| false | 12 | `¬ S` | no |
+| false | 13 | `¬ S` | no |
 | different | 1 | nothing: the label rests on the literature | no |
 
 [`scripts/check_labels.py`](scripts/check_labels.py) checks every certificate named in
@@ -80,12 +80,12 @@ Ten problems: nine open, plus Bertrand's postulate as a solved control. 45 state
 label promises and runs `#print axioms` on it.
 
 ```
-45 statements, 41 certificates checked.
+46 statements, 42 certificates checked.
 Labels without a Lean certificate: mersenne/plusOne.
 All certificates have the promised type and use only standard axioms.
 ```
 
-So 34 of the 35 variant labels are theorems, not opinions. Each variant is also tagged with the
+So 35 of the 36 variant labels are theorems, not opinions. Each variant is also tagged with the
 mutation that produced it:
 
 * off by one
@@ -117,7 +117,8 @@ Before calling a model, [`scripts/flags.py`](scripts/flags.py) tries a few secon
 automation on every statement:
 
 * `prove`: `decide`, `omega`, `simp_all`, `aesop`, and small witnesses.
-* `refute`: the same, on the negation.
+* `refute`: try the original tactics on the negation, then specialize a universal claim
+  at 0, 1, 2 or 3. Simplify each instance and use `omega` on any remaining witness bounds.
 * `plausible`: random testing.
 
 With the reference statement available, it also tries to prove `S → orig` and `orig → S`.
@@ -130,7 +131,7 @@ Full output: [`results/flags.md`](results/flags.md).
 | stronger | 4 | 0 | 0 | 0 | 0 |
 | weaker | 1 | 0 | 0 | 0 | 0 |
 | trivial | 7 | 5 | 0 | 0 | **5** |
-| false | 12 | 0 | 3 | 2 | **3** |
+| false | 13 | 0 | 5 | 2 | **5** |
 | different | 1 | 0 | 0 | 0 | 0 |
 
 What this shows:
@@ -138,12 +139,13 @@ What this shows:
 * **No false alarms.** No faithful, equivalent or stronger statement was flagged (0 of 24).
 * **Most trivial statements fall to automation (5 of 7).** The two that escape are the
   ℕ-division convention trap and the swapped implication in Lehmer's problem.
-* **Most false statements do not (3 of 12 refuted).** Most of them need a specific
-  counterexample or a short argument that a fixed tactic list does not find. `plausible` is
-  rarely usable, because these statements quantify over unbounded witnesses.
+* **Refutations increased from 3/12 to 4/12 to 5/12** on the original false statements.
+  Small inputs exposed an empty interval in Legendre, and linear arithmetic resolved
+  Bertrand's strict upper bound. All three versions missed the held-out Goldbach
+  variant, bringing the final total to **5/13**. See [predictions and results](TUNING.md).
 * **Relations are almost never recovered.** The relation that defines the label was proved for
   1 of 10 equivalent statements, 0 of 4 stronger and 0 of 1 weaker.
-* **"Stronger" is not a safe default.** Automation proved `S → orig` for five *false*
+* **"Stronger" is not a safe default.** Automation proved `S → orig` for six *false*
   statements. A rule that accepts anything stronger than the problem would wave them through.
   None of them can ever be proved, but each of them can be disproved, and that disproof says
   nothing about the problem.
@@ -161,7 +163,7 @@ names, the docstrings or the certificates.
 [`scripts/score.py`](scripts/score.py) scores the answers by kind and by mutation.
 
 ```bash
-python3 scripts/judge.py --dry-run                         # print the 45 prompts, call nothing
+python3 scripts/judge.py --dry-run                         # print the 46 prompts, call nothing
 python3 scripts/judge.py --model claude-opus-5-5 --effort high
 python3 scripts/score.py results/judge-claude-opus-5-5-high.jsonl
 ```
@@ -198,10 +200,10 @@ CI builds the project and runs `check_labels.py` on every push.
 
 ## Limitations
 
-* The benchmark is small: 10 problems, 45 statements, all elementary number theory, chosen so
+* The benchmark is small: 10 problems, 46 statements, all elementary number theory, chosen so
   that Mathlib can state them today.
-* The variants were written by one person, so they reflect one person's idea of a plausible
-  mistake. Mistakes found in real submissions would be a better source.
+* The original variants reflect one author's idea of a plausible mistake. The new
+  Goldbach example tests a related mutation within a known problem family. Mistakes found in real submissions would be a better source.
 * "Faithful" is itself a human judgment. The certificates prove how each variant relates to the
   reference statement, not that the reference matches the words.
 * The `different` label is not certified, and `flags.py` uses a fixed tactic list. A stronger

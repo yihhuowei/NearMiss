@@ -7,7 +7,7 @@
 | stronger | 4 | 0 | 0 | 0 | 0 |
 | weaker | 1 | 0 | 0 | 0 | 0 |
 | trivial | 7 | 5 | 0 | 0 | 5 |
-| false | 12 | 0 | 3 | 2 | 3 |
+| false | 13 | 0 | 5 | 2 | 5 |
 | different | 1 | 0 | 0 | 0 | 0 |
 
 With the reference statement available, did automation prove the relation that defines the label?
@@ -24,6 +24,7 @@ With the reference statement available, did automation prove the relation that d
 |---|---|---|---|---|---|---|---|
 | `goldbach/orig` | faithful | reference | · | · | not_testable |  |  |
 | `goldbach/reformulated` | equivalent | surface_rewrite | · | · | not_testable | · | · |
+| `goldbach/droppedBound` | false | dropped_hypothesis | · | · | not_testable | ✓ | · |
 | `goldbach/offByOne` | false | off_by_one | · | · | not_testable | · | · |
 | `goldbach/arrowInsteadOfAnd` | trivial | connective_slip | ✓ | · | not_testable | · | ✓ |
 | `goldbach/boundedRange` | trivial | bounded_range | ✓ | · | no_counterexample | · | · |
@@ -39,7 +40,7 @@ With the reference statement available, did automation prove the relation that d
 | `legendre/orig` | faithful | reference | · | · | not_testable |  |  |
 | `legendre/intervalForm` | equivalent | surface_rewrite | · | · | not_testable | · | · |
 | `legendre/precedence` | false | precedence | · | ✓ | not_testable | · | · |
-| `legendre/droppedPositivity` | false | dropped_hypothesis | · | · | not_testable | ✓ | · |
+| `legendre/droppedPositivity` | false | dropped_hypothesis | · | ✓ | not_testable | ✓ | · |
 | `legendre/oppermannUpper` | stronger | strengthening | · | · | not_testable | · | · |
 | `collatz/orig` | faithful | reference | · | · | not_testable |  |  |
 | `collatz/descent` | equivalent | nontrivial_equivalence | · | · | not_testable | · | · |
@@ -61,7 +62,7 @@ With the reference statement available, did automation prove the relation that d
 | `lehmer/droppedBound` | false | dropped_hypothesis | · | ✓ | counterexample | ✓ | · |
 | `lehmer/converse` | trivial | swapped_implication | · | · | no_counterexample | · | · |
 | `bertrand/orig` | faithful | reference | · | · | not_testable |  |  |
-| `bertrand/strictUpper` | false | off_by_one | · | · | not_testable | · | · |
+| `bertrand/strictUpper` | false | off_by_one | · | ✓ | not_testable | · | · |
 | `bertrand/strictForLarge` | stronger | strengthening | · | · | not_testable | · | · |
 | `mersenne/orig` | faithful | reference | · | · | not_testable |  |  |
 | `mersenne/mathlibMersenne` | equivalent | surface_rewrite | · | · | not_testable | ✓ | ✓ |

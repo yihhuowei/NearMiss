@@ -22,6 +22,18 @@
   "flagged_without_reference": false
  },
  {
+  "id": "goldbach/droppedBound",
+  "problem_status": "open",
+  "kind": "false",
+  "mutation": "dropped_hypothesis",
+  "auto_proved": false,
+  "auto_refuted": false,
+  "plausible": "not_testable",
+  "auto_imp": true,
+  "auto_weak": false,
+  "flagged_without_reference": false
+ },
+ {
   "id": "goldbach/offByOne",
   "problem_status": "open",
   "kind": "false",
@@ -203,11 +215,11 @@
   "kind": "false",
   "mutation": "dropped_hypothesis",
   "auto_proved": false,
-  "auto_refuted": false,
+  "auto_refuted": true,
   "plausible": "not_testable",
   "auto_imp": true,
   "auto_weak": false,
-  "flagged_without_reference": false
+  "flagged_without_reference": true
  },
  {
   "id": "legendre/oppermannUpper",
@@ -455,11 +467,11 @@
   "kind": "false",
   "mutation": "off_by_one",
   "auto_proved": false,
-  "auto_refuted": false,
+  "auto_refuted": true,
   "plausible": "not_testable",
   "auto_imp": false,
   "auto_weak": false,
-  "flagged_without_reference": false
+  "flagged_without_reference": true
  },
  {
   "id": "bertrand/strictForLarge",

@@ -22,9 +22,12 @@ macro "cheap_close" : tactic => `(tactic| first
   | (intros; refine ⟨0, 0, ?_⟩; simp_all; done)
   | (intros; refine ⟨2, 2, ?_⟩; norm_num; done))
 
-/-- Test a universal claim at one numeral. A partial simplification must backtrack. -/
+/-- Test a universal claim at one numeral. If simplification leaves an
+existential, expose its witness so omega can see contradictory linear bounds. -/
 macro "refute_at_input" n:num : tactic => `(tactic|
-  (intro h; specialize h $n; simp at h; done))
+  (intro h
+   specialize h $n
+   simp at h <;> (obtain ⟨w, hw⟩ := h; omega)))
 
 /-- Try the original refutations first, then check small inputs. -/
 macro "cheap_refute" : tactic => `(tactic| first

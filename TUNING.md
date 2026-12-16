@@ -27,3 +27,9 @@ Keep the 200,000-heartbeat budget and the other checks unchanged.
 | Stage | Change | Refuted (original 12) | False alarms | Hold-out |
 |---|---|---:|---:|---|
 | Baseline | Original tactics | 3/12 | 0/24 | Sealed |
+| Round 1 | Specialize at 0, 1, 2, 3 and simplify | 4/12 | 0/24 | Sealed |
+
+Round 1 adds `legendre/droppedPositivity`. At zero the interval contains
+no natural number. For `bertrand/strictUpper`, specializing at one and
+simplifying leaves `∃ p, Nat.Prime p ∧ 1 < p ∧ p ≤ 1`. The contradiction
+becomes linear arithmetic once the witness is in scope.

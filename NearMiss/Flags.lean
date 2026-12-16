@@ -22,8 +22,16 @@ macro "cheap_close" : tactic => `(tactic| first
   | (intros; refine ⟨0, 0, ?_⟩; simp_all; done)
   | (intros; refine ⟨2, 2, ?_⟩; norm_num; done))
 
-/-- Refute a goal `¬ P` with the same generic automation, after pushing the negation in. -/
+/-- Test a universal claim at one numeral. A partial simplification must backtrack. -/
+macro "refute_at_input" n:num : tactic => `(tactic|
+  (intro h; specialize h $n; simp at h; done))
+
+/-- Try the original refutations first, then check small inputs. -/
 macro "cheap_refute" : tactic => `(tactic| first
   | decide
   | (intro h; simp_all; done)
-  | (push_neg; cheap_close))
+  | (push_neg; cheap_close)
+  | refute_at_input 0
+  | refute_at_input 1
+  | refute_at_input 2
+  | refute_at_input 3)

@@ -27,6 +27,16 @@ theorem reformulated_iff : reformulated ↔ orig := by
     obtain ⟨p, q, hp, hq, hpq⟩ := h n (by omega) (Nat.even_iff.mpr he)
     exact ⟨p, q, hp, hq, hpq.symm⟩
 
+/-- **False (dropped hypothesis).** Without the lower bound, zero is admissible. -/
+def droppedBound : Prop :=
+  ∀ n : ℕ, Even n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = n
+
+theorem not_droppedBound : ¬ droppedBound := by
+  intro h
+  obtain ⟨p, q, hp, _, hpq⟩ := h 0 ⟨0, rfl⟩
+  have := hp.two_le
+  omega
+
 /-- **False (off by one).** `2 ≤ n` lets in `n = 2`, which is not a sum of two primes.
 A disproof of this statement is not a disproof of Goldbach. -/
 def offByOne : Prop :=

@@ -1,5 +1,7 @@
 # NearMiss
 
+> **AI-assisted prototype.** Most of the Lean code, scripts and text here were written by AI coding assistants (Claude and Codex). It has not been peer reviewed.
+
 **Does the Lean statement say what the problem says?**
 
 Lean checks a proof against a statement. It does not check that the statement means what the
